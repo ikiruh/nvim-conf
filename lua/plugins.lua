@@ -7,7 +7,8 @@ vim.pack.add({
 	{ src = "https://github.com/nvim-lualine/lualine.nvim" },
 	
 })
-require("material").setup({})
+require("material").setup({
+})
 require("mason").setup({})
 require("mason-lspconfig").setup({
 	ensure_installed = {

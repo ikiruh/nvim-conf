@@ -1,3 +1,5 @@
+vim.opt.cursorline = true
+
 -- line numbering
 vim.opt.number = true
 vim.opt.relativenumber = true
@@ -29,3 +31,14 @@ vim.opt.splitbelow = true
 
 -- minimal number of screen lies to keep above and below the cursor
 vim.opt.scrolloff = 5
+
+-- highlight yank text
+local ag = vim.api.nvim_create_augroup
+local highlight_group = ag("YanlHighLight", { clear = true })
+vim.api.nvim_create_autocmd("TextYankPost", {
+	pattern = "*",
+	callback = function()
+		vim.highlight.on_yank({ timeout = 170 })
+	end,
+	group = highlight_group,
+})
