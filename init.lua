@@ -1,6 +1,7 @@
+require("vim._core.ui2").enable({})
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
-require("config")
+require("options")
 require("keymap")
 require("plugins")
 require("lsp")

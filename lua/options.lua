@@ -1,6 +1,5 @@
-vim.opt.cursorline = true
-
 -- line numbering
+vim.opt.cursorline = true
 vim.opt.number = true
 vim.opt.relativenumber = true
 
@@ -24,6 +23,10 @@ vim.opt.undofile = true
 -- searching
 vim.opt.ignorecase = true
 vim.opt.smartcase = true
+vim.opt.wrap = false
+vim.opt.smartindent = true
+vim.opt.inccommand = "split"
+vim.opt.laststatus = 3
 
 -- how new splits should be open
 vim.opt.splitright = true
@@ -31,6 +34,9 @@ vim.opt.splitbelow = true
 
 -- minimal number of screen lies to keep above and below the cursor
 vim.opt.scrolloff = 5
+
+-- hide command line
+vim.o.cmdheight = 0
 
 -- highlight when yanking
 vim.api.nvim_create_autocmd("TextYankPost", {
