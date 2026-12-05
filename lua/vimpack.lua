@@ -8,23 +8,9 @@ vim.pack.add({
 	{ src = "https://github.com/ibhagwan/fzf-lua" },
 	
 })
-require("material").setup({
-})
-require("mason").setup({})
-require("mason-lspconfig").setup({
-	ensure_installed = {
-		"lua_ls",
-		"bashls",
-		"gopls",
-		"pyright",
-	},
-})
-
-require("lualine").setup({
-	options = {
-		theme = "material",
-	},
-})
+require("plugins.material")
+require("plugins.mason")
+require("plugins.lualine")
 
 -- local actions = require("fzf-lua.actions")
 -- require("fzf-lua").setup({
