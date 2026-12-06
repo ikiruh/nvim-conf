@@ -6,20 +6,11 @@ vim.pack.add({
 	{ src = "https://github.com/nvim-tree/nvim-web-devicons" },
 	{ src = "https://github.com/nvim-lualine/lualine.nvim" },
 	{ src = "https://github.com/ibhagwan/fzf-lua" },
-	
+	{ src = "https://github.com/nvim-treesitter/nvim-treesitter", version = "main" },
+
 })
 require("plugins.material")
-require("plugins.mason")
 require("plugins.lualine")
-
--- local actions = require("fzf-lua.actions")
--- require("fzf-lua").setup({
--- 	winopts = { bakdrop = 85 },
--- 	keymap = {
--- 		builtin = {
--- 			["<C-f>"] = "preview-page-down",
--- 			["<C-b>"] = "preview-page-up",
--- 			["<C-p>"] = "toggle-preview",
--- 		},
--- 		fzf = {
---
+require("plugins.fzf")
+require("plugins.treesitter")
+require("plugins.mason")
