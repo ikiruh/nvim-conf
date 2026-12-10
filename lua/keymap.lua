@@ -1,6 +1,13 @@
-vim.keymap.set("n", "<leader>e", vim.cmd.Ex, { desc = "Open file explorer" })
 vim.keymap.set({ "n", "v" }, "<leader>d", [["_d]], { desc = "Delete without yanking" })
-vim.keymap.set("n", "<Esc>", ":nohl<CR>", { desc = "Clear search highlighting" })
+vim.keymap.set("n", "<C-c>", ":nohls<CR>", { desc = "Clear search highlighting" })
+vim.keymap.set("n", "<C-c>", function ()
+	local ns = vim.api.nvim_create_namespace("nvim.multicursor")
+	if #vim.api.nvim_buf_get_extmarks(0, ns, 0, -1, { limit = 1 }) > 0 then
+		vim.api.nvim_buf_clear_namespace(0, ns, 0, -1)
+	else
+		vim.cmd("No multicursor")
+	end
+end, { desc = "Clear multicursor" })
 
 vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv", { desc = "Moves lines down" })
 vim.keymap.set("v", "K", ":m '>-2<CR>gv=gv", { desc = "Moves lines up" })
@@ -39,3 +46,11 @@ local fzf = require("fzf-lua")
 vim.keymap.set("n", "<leader>ff", fzf.files, { desc = "fzf find files" })
 vim.keymap.set("n", "<leader>fg", fzf.live_grep, { desc = "fzf grep" })
 vim.keymap.set("n", "<leader>fw", fzf.grep_cword, { desc = "fzf grep under cursor" })
+
+-- oil
+vim.keymap.set("n", "-", ":Oil<CR>", { desc = "Open oil" })
+
+-- which-key
+vim.keymap.set("n", "<leader>?", function()
+	require("which-key").show({ global = false })
+end, { desc = "Buffer local keymaps" })

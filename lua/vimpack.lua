@@ -7,10 +7,15 @@ vim.pack.add({
 	{ src = "https://github.com/nvim-lualine/lualine.nvim" },
 	{ src = "https://github.com/ibhagwan/fzf-lua" },
 	{ src = "https://github.com/nvim-treesitter/nvim-treesitter", version = "main" },
-
+	{ src = "https://github.com/rafamadriz/friendly-snippets" },
+	{ src = "https://github.com/saghen/blink.cmp", version = vim.version.range("^1") },
+	{ src = "https://github.com/stevearc/oil.nvim" },
+	{ src = "https://github.com/folke/which-key.nvim" },
 })
 require("plugins.material")
 require("plugins.lualine")
 require("plugins.fzf")
 require("plugins.treesitter")
 require("plugins.mason")
+require("plugins.blink")
+require("plugins.oil")
