@@ -4,8 +4,6 @@ vim.keymap.set("n", "<C-c>", function ()
 	local ns = vim.api.nvim_create_namespace("nvim.multicursor")
 	if #vim.api.nvim_buf_get_extmarks(0, ns, 0, -1, { limit = 1 }) > 0 then
 		vim.api.nvim_buf_clear_namespace(0, ns, 0, -1)
-	else
-		vim.cmd("No multicursor")
 	end
 end, { desc = "Clear multicursor" })
 
