@@ -6,5 +6,5 @@ require("vimpack")
 require("lsp")
 require("keymap")
 
-vim.g.material_style = "palenight"
-vim.cmd.colorscheme "material"
+-- vim.g.material_style = "palenight"
+vim.cmd.colorscheme "catppuccin-nvim"

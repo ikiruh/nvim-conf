@@ -36,7 +36,7 @@ vim.opt.splitbelow = true
 vim.opt.scrolloff = 5
 
 -- hide command line
-vim.o.cmdheight = 0
+-- vim.o.cmdheight = 0
 
 -- highlight when yanking
 vim.api.nvim_create_autocmd("TextYankPost", {
