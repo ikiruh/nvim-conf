@@ -70,7 +70,7 @@ Leader key: `Space`
    ```
 2. Clone this repository:
     ```bash
-    git clone [https://github.com/](https://github.com/)ikiruh/nvim-conf.git ~/.config/nvim
+    git clone https://github.com/ikiruh/nvim-conf.git ~/.config/nvim
     ```
 3. Launch Neovim:
     ```bash
