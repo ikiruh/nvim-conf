@@ -1,6 +1,5 @@
 vim.pack.add({
 	{ src = "https://github.com/marko-cerovac/material.nvim" },
-	{ src = "https://github.com/catppuccin/nvim", name = "catppuccin" },
 	{ src = "https://github.com/neovim/nvim-lspconfig" },
 	{ src = "https://github.com/mason-org/mason.nvim" },
 	{ src = "https://github.com/mason-org/mason-lspconfig.nvim" },
@@ -12,11 +11,13 @@ vim.pack.add({
 	{ src = "https://github.com/saghen/blink.cmp", version = vim.version.range("^1") },
 	{ src = "https://github.com/stevearc/oil.nvim" },
 	{ src = "https://github.com/folke/which-key.nvim" },
+	{ src = "https://github.com/lukas-reineke/indent-blankline.nvim" },
 })
-require("plugins.material")
+require("material").setup()
 require("plugins.lualine")
 require("plugins.fzf")
 require("plugins.treesitter")
 require("plugins.mason")
 require("plugins.blink")
 require("plugins.oil")
+require("ibl").setup()
