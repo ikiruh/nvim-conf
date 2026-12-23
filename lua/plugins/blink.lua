@@ -23,5 +23,10 @@ require("blink.cmp").setup({
 		},
 	},
 
-	signature = { enabled = true },
+	signature = { 
+		enabled = true,
+		window = {
+			border = "rounded",
+		},
+	},
 })
