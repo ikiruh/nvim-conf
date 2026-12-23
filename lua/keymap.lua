@@ -18,6 +18,13 @@ vim.keymap.set({ "n", "v" }, "<leader>w", ":w<CR>", { desc = "Save file" })
 vim.keymap.set({ "n", "v" }, "<leader>q", ":q<CR>", { desc = "Exit nvim" })
 vim.keymap.set("n", "<leader>Q", ":q!<CR>", { desc = "Forcefully exit nvim" })
 
+vim.keymap.set("t", "<Esc><Esc>", "<C-\\><C-n>", { desc = "Exit terminal mode" })
+vim.keymap.set({ "n", "v" }, "<leader>t", function()
+	vim.cmd.tabnew()
+	vim.cmd.terminal()
+	vim.cmd.startinsert()
+end, { desc = "Open terminal in new tab" })
+
 vim.keymap.set("n", "<C-h>", "<C-w><C-h>", { desc = "Move focus to the left window" })
 vim.keymap.set("n", "<C-l>", "<C-w><C-l>", { desc = "Move focus to the right window" })
 vim.keymap.set("n", "<C-j>", "<C-w><C-j>", { desc = "Move focus to the lower window" })
