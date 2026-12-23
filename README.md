@@ -27,6 +27,7 @@ A lightweight, fast, and minimal Neovim configuration focused on writing **Go**,
 - **File Explorer:** `oil.nvim` (floating window mode)
 - **Statusline:** `lualine.nvim`
 - **Theme:** `material.nvim` (`palenight`)
+- **Clipboard (WSL only):** Custom clipboard provider (`WslClipboard`) using `clip.exe` and `powershell.exe` to share the clipboard with the Windows host. Guarded by `vim.fn.has("wsl") == 1`, so it is automatically skipped on native Linux.
 
 ## Keymaps
 

@@ -10,6 +10,22 @@ vim.opt.shiftwidth = 4
 
 -- shared clipboard with the operating system
 vim.opt.clipboard = "unnamedplus"
+-- WSL-only clipboard integration
+-- if you don't need this, just delete it
+if vim.fn.has("wsl") == 1 then
+	vim.g.clipboard = {
+		name = "WslClipboard",
+		copy = {
+			["+"] = "clip.exe",
+			["*"] = "clip.exe",
+		},
+		paste = {
+			["+"] = 'powershell.exe -NoLogo -NoProfile -Command [Console]::Out.Write($(Get-Clipboard -Raw).tostring().replace("`r", ""))',
+			["*"] = 'powershell.exe -NoLogo -NoProfile -Command [Console]::Out.Write($(Get-Clipboard -Raw).tostring().replace("`r", ""))',
+		},
+		cache_enabled = 0,
+	}
+end
 
 -- enable mouse mode
 vim.opt.mouse = "a"
